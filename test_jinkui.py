@@ -40,5 +40,15 @@ class T(unittest.TestCase):
         self.a.snapshot("账本", "真账".encode("utf-8"))
         self.assertTrue(self.a.verify("账本"))
 
+    def test_verify_unknown_name_false(self):
+        """未知名不误判：无入藏记录如实 False。"""
+        self.assertFalse(self.a.verify("从未入藏"))
+
+    def test_verify_missing_file_false(self):
+        """缺卷不误判：索引在而文件缺失，如实 False。"""
+        self.a.snapshot("账本", "真账".encode("utf-8"))
+        (Path(self.tmp) / "账本.bin").unlink()
+        self.assertFalse(self.a.verify("账本"))
+
 if __name__ == "__main__":
     unittest.main()
